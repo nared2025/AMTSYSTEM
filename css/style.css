@@ -1,0 +1,191 @@
+*{
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  text-transform: uppercase;
+  font-family: "Audiowide", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* .audiowide-regular {
+  font-family: "Audiowide", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+} */
+
+
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.header {
+  display: grid;
+  grid-row: inherit;
+  justify-content: center;
+  animation: slideIn 1s ease-in-out;
+  
+}
+
+#allied01 {
+  width:  100px;
+  height: 100px;
+  display: flex;
+  /* justify-content: center; */
+  /* justify-items: center; */
+  /* border-style: solid; */
+
+}
+
+h1,h3 {
+  color: #ffffff;
+
+}
+
+h1 {
+  letter-spacing: 15px;
+  padding: 10px 0 5px;
+  /* border-style: solid; */
+}
+
+h3 {
+  letter-spacing: 3px;
+}
+
+.box-AMT,.logo,.box-allied {
+  justify-items: center;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+}
+
+.icon-container {
+  display: flex;
+  flex-wrap: wrap; /* จัดเรียงใหม่เมื่อพื้นที่จำกัด */
+  justify-content: center; /* จัดให้อยู่ตรงกลาง */
+  gap: 20px; /* เพิ่มระยะห่างระหว่าง box-container */
+  margin: 20px;
+  padding: 20px;
+  background-color: transparent;
+  /* border-style: solid; */
+}
+
+.box-container {
+  /* border-style: solid; */
+  display: flex;
+  align-items: center;
+  justify-content:first baseline; /* จัดเรียงจากซ้ายไปขวา */
+  flex-wrap: nowrap; /* บังคับให้ทุกอย่างอยู่บรรทัดเดียว */
+  gap: 10px; /*เพิ่มระยะห่างระหว่างไอคอนกับข้อความ */
+  padding: 10px;
+  /* margin: 0 0px 0 100px; */
+  background-color: transparent;
+  width: 370px; /* ให้ขนาดปรับตามเนื้อหา */
+  animation: fadeIn 2s ease-in-out;
+  margin-bottom: -20px; /* เพิ่มระยะห่างระหว่าง box-container */
+}
+
+.box-between {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  text-align: center; /* จัดให้อยู่ตรงกลาง */
+}
+
+.photo {
+  width: 80px; /* กำหนดขนาดไอคอน */
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.text-container {
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+  justify-content: center;
+  /* border-style: solid;  */
+  /* width: 100%; */
+  white-space: nowrap
+}
+
+ul {
+  position: relative;
+}
+
+li {
+  list-style:none;
+  position: relative;
+}
+
+ul li a {
+  text-decoration: none;
+  position: relative;
+  /* font-size: 1.5em; */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255, 255, 255);
+  display: inline-block; /* เพิ่มบรรทัดนี้เพื่อแก้ปัญหาการตกลงมาเป็นสองบรรทัด */
+}
+
+ul li a::before {
+  content: attr(data-text);
+  position: absolute;
+  color: var(--clr);
+  width: 0;
+  overflow: hidden;
+  transition: width 1s;
+  border-right: 2px solid var(--clr); /* ปรับขนาดให้เท่ากับฟอนต์ */
+  -webkit-text-stroke: 1px var(--clr);
+  white-space: nowrap; /* เพิ่มบรรทัดนี้เพื่อป้องกันการตกลงมาเป็นสองบรรทัด */
+}
+
+ul li a:hover::before {
+  width: 100%;
+  filter: drop-shadow(0px 0px 25px var(--clr));
+}
+
+/* Add media queries for responsive design */
+@media (max-width: 1200px) {
+  .box-container {
+    width: 300px; /* Adjust width for medium screens */
+  }
+  .photo {
+    width: 50px; /* Adjust icon size for medium screens */
+    height: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .box-container {
+    width: 250px; /* Adjust width for small screens */
+    flex-direction: column; /* Stack items vertically */
+    align-items: center;
+  }
+  .photo {
+    width: 60px; /* Adjust icon size for small screens */
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .box-container {
+    width: 200px; /* Adjust width for extra small screens */
+  }
+  .photo {
+    width: 50px; /* Adjust icon size for extra small screens */
+    height: 50px;
+  }
+}
